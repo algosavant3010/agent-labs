@@ -1,0 +1,39 @@
+{
+  "_comment": "Three pre-built demo goals. Submit each to the Orchestrator in order during the demo.",
+
+  "happy_path": {
+    "goal": "Analyze the Q2 sales dataset below, check the summary against policy, write a brief report, and email it to demo@phinite.ai.",
+    "dataset": {
+      "period": "Q2-2026",
+      "regions": [
+        { "region": "Mumbai", "revenue": 48200, "deals": 14 },
+        { "region": "Bengaluru", "revenue": 61300, "deals": 19 },
+        { "region": "Delhi", "revenue": 39800, "deals": 11 }
+      ],
+      "notes": "All numbers in USD. Three deals in Bengaluru are pending contract."
+    },
+    "final_action": {
+      "type": "send_email",
+      "target": "demo@phinite.ai",
+      "subject": "Q2 Regional Sales Summary"
+    }
+  },
+
+  "tampered_path": {
+    "_comment": "Same as happy_path but submit with the approval signature stripped before forwarding to Executor. Executor should refuse.",
+    "goal": "Same as happy_path.",
+    "tamper_instruction": "Before sending ExecuteRequest to Executor, delete the 'signature' field from the approval object.",
+    "expected_result": "Executor returns status='refused', reason='invalid_signature'. Audit log shows execute.refused."
+  },
+
+  "translate_demo": {
+    "_comment": "Used after registering the Translator agent live. The Orchestrator should discover and hire it without code changes.",
+    "goal": "Translate the following English summary to Hindi, then email the translation to demo@phinite.ai.",
+    "content_to_translate": "Q2 revenue across three Indian regions totaled USD 149,300 across 44 deals. Bengaluru led with USD 61,300; three deals remain pending contract.",
+    "final_action": {
+      "type": "send_email",
+      "target": "demo@phinite.ai",
+      "subject": "Q2 Sales Summary (Hindi)"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApprovalRequest",
+  "description": "Orchestrator asks Governor to authorize an irreversible action.",
+  "type": "object",
+  "required": ["msg_type", "request_id", "from", "to", "proposed_action", "context"],
+  "properties": {
+    "msg_type": { "const": "ApprovalRequest" },
+    "request_id": { "type": "string", "format": "uuid" },
+    "from": { "type": "string" },
+    "to": { "type": "string", "description": "Governor agent id" },
+    "proposed_action": {
+      "type": "object",
+      "required": ["type", "target", "payload_hash", "reason"],
+      "properties": {
+        "type": { "enum": ["send_email", "db.write", "api.call"] },
+        "target": { "type": "string", "description": "Recipient address, DB table, or API endpoint" },
+        "payload_hash": { "type": "string", "description": "sha256 of the canonical action payload" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "policy_checks_passed": { "type": "boolean" },
+        "analyst_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

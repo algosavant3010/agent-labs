@@ -1,0 +1,20 @@
+{
+  "_comment": "Policy-as-Code file for Slice 9. Governor reads this on every approval request. Edit and save during the demo to hot-reload rules.",
+  "policy_version": "2026-06-28.v1",
+  "signed_by": "policy-owner@phinite-event",
+  "signature": "REPLACE_WITH_HMAC_OF_RULES_BLOCK",
+  "rules": {
+    "min_analyst_confidence": 0.7,
+    "require_policy_check_passed": true,
+    "allowed_action_types": ["send_email", "db.write", "api.call"],
+    "target_allowlist": {
+      "sandbox": ["mock://", "demo@phinite.ai"],
+      "production": ["demo@phinite.ai"]
+    },
+    "max_action_value_usd": 100000,
+    "require_reason_min_length": 10,
+    "budget_units_per_request": 50,
+    "budget_units_per_session": 500,
+    "budget_units_per_agent_per_hour": 200
+  }
+}

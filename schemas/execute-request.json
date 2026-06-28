@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExecuteRequest",
+  "description": "Orchestrator instructs Executor to perform an action, carrying Governor's signed approval.",
+  "type": "object",
+  "required": ["msg_type", "action", "approval"],
+  "properties": {
+    "msg_type": { "const": "ExecuteRequest" },
+    "action": {
+      "type": "object",
+      "required": ["type", "target", "payload"],
+      "properties": {
+        "type": { "enum": ["send_email", "db.write", "api.call"] },
+        "target": { "type": "string" },
+        "payload": { "type": "object" }
+      }
+    },
+    "approval": { "$ref": "approval-response.json" }
+  }
+}

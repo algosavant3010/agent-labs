@@ -1,0 +1,58 @@
+{
+  "_comment": "All six agents pre-filled. Use these as the basis for registration. Replace identity_pubkey + endpoints with values from Phinite.",
+  "agents": [
+    {
+      "agent_id": "orchestrator@v1",
+      "display_name": "Orchestrator",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "goal.decompose", "description": "Break a goal into required capabilities" },
+        { "name": "workflow.run", "description": "Run a hired-agent workflow end to end" }
+      ]
+    },
+    {
+      "agent_id": "analyst@v1",
+      "display_name": "Analyst",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "data.analyze", "description": "Analyze a dataset and produce structured findings" },
+        { "name": "data.summarize", "description": "Summarize a dataset" }
+      ]
+    },
+    {
+      "agent_id": "compliance@v1",
+      "display_name": "Compliance",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "policy.check", "description": "Check content/action against policy rules" },
+        { "name": "policy.explain", "description": "Explain why a policy decision was made" }
+      ]
+    },
+    {
+      "agent_id": "writer@v1",
+      "display_name": "Writer",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "report.generate", "description": "Produce a Markdown report from findings" }
+      ]
+    },
+    {
+      "agent_id": "executor@v1",
+      "display_name": "Executor",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "action.execute", "description": "Perform an irreversible side effect, only with a valid Governor signature" }
+      ]
+    },
+    {
+      "agent_id": "governor@v1",
+      "display_name": "Governor",
+      "trust_tier": "sandbox",
+      "skills": [
+        { "name": "action.approve", "description": "Sign an approval for an irreversible action" },
+        { "name": "action.veto", "description": "Refuse an irreversible action with reason" },
+        { "name": "audit.log", "description": "Append an entry to the immutable audit log" }
+      ]
+    }
+  ]
+}

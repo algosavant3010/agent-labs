@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskRequest",
+  "description": "A2A message from Orchestrator to a Specialist agent.",
+  "type": "object",
+  "required": ["msg_type", "task_id", "from", "to", "capability", "payload", "deadline_ms"],
+  "properties": {
+    "msg_type": { "const": "TaskRequest" },
+    "task_id": { "type": "string", "format": "uuid" },
+    "from": { "type": "string", "description": "Sender agent id, e.g. 'orchestrator@v1'" },
+    "to": { "type": "string", "description": "Recipient agent id" },
+    "capability": { "type": "string", "description": "The skill being requested, e.g. 'data.analyze'" },
+    "payload": { "type": "object", "description": "Capability-specific input" },
+    "deadline_ms": { "type": "integer", "minimum": 1000, "maximum": 60000 }
+  }
+}

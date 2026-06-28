@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuditLogEntry",
+  "description": "One append-only line in the audit log. Governor writes these.",
+  "type": "object",
+  "required": ["ts", "event", "actor"],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "event": {
+      "enum": [
+        "a2a.sent",
+        "a2a.received",
+        "approval.requested",
+        "approval.granted",
+        "approval.vetoed",
+        "execute.attempted",
+        "execute.succeeded",
+        "execute.refused",
+        "registry.lookup",
+        "registry.hired"
+      ]
+    },
+    "actor": { "type": "string", "description": "Agent id that performed the event" },
+    "request_id": { "type": "string", "format": "uuid" },
+    "task_id": { "type": "string", "format": "uuid" },
+    "details": { "type": "object" }
+  }
+}

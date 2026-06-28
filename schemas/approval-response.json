@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApprovalResponse",
+  "description": "Governor's signed decision on an ApprovalRequest.",
+  "type": "object",
+  "required": ["msg_type", "request_id", "decision", "reason", "expires_at"],
+  "properties": {
+    "msg_type": { "const": "ApprovalResponse" },
+    "request_id": { "type": "string", "format": "uuid" },
+    "decision": { "enum": ["approve", "veto"] },
+    "reason": { "type": "string" },
+    "signature": {
+      "type": "string",
+      "description": "ed25519 or HMAC signature over (request_id + payload_hash + decision). Required when decision=approve."
+    },
+    "expires_at": { "type": "string", "format": "date-time", "description": "Approval expiry (~60s from issue)" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Template for registering an agent + its skills in the Phinite Registry. Replace placeholders. Map field names to Phinite's actual Registry schema on the day.",
+  "agent_id": "REPLACE_ME@v1",
+  "display_name": "REPLACE_ME",
+  "owner": "you@event",
+  "identity_pubkey": "ed25519:REPLACE_ME",
+  "trust_tier": "sandbox",
+  "skills": [
+    {
+      "name": "REPLACE_ME.capability",
+      "description": "What this skill does in one sentence.",
+      "input_schema_ref": "schemas/task-request.json",
+      "output_schema_ref": "schemas/task-result.json"
+    }
+  ],
+  "endpoints": {
+    "a2a": "REPLACE_ME (whatever address Phinite assigns)"
+  }
+}

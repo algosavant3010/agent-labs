@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskResult",
+  "description": "A2A message from a Specialist agent back to the Orchestrator.",
+  "type": "object",
+  "required": ["msg_type", "task_id", "from", "status"],
+  "properties": {
+    "msg_type": { "const": "TaskResult" },
+    "task_id": { "type": "string", "format": "uuid" },
+    "from": { "type": "string" },
+    "status": { "enum": ["ok", "error"] },
+    "result": { "type": "object", "description": "Present when status=ok" },
+    "error": {
+      "type": "object",
+      "description": "Present when status=error",
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}
